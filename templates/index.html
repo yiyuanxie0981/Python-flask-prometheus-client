@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Flask Landing Page</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #e3f0ff 0%, #f7f9fa 100%);
+            font-family: 'Segoe UI', Arial, sans-serif;
+            text-align: center;
+            padding-top: 60px;
+            margin: 0;
+        }
+        h1 {
+            color: #222;
+            margin-bottom: 16px;
+            font-size: 2.5em;
+            font-weight: 700;
+        }
+        p {
+            color: #555;
+            margin-bottom: 32px;
+            font-size: 1.2em;
+        }
+        button {
+            background: linear-gradient(90deg, #007bff 60%, #0056b3 100%);
+            color: #fff;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1em;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: background 0.2s, transform 0.1s;
+        }
+        button:hover {
+            background: linear-gradient(90deg, #0056b3 60%, #007bff 100%);
+            transform: scale(1.05);
+        }
+        h2 {
+            color: #007bff;
+            margin-top: 40px;
+            margin-bottom: 18px;
+            font-size: 1.5em;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0 auto;
+            display: inline-block;
+            text-align: left;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+            padding: 24px 32px;
+        }
+        li {
+            color: #333;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+    </style>
+    <script>
+        function sendCTA() {
+            fetch("/cta-click", { method: "POST" })
+                .then(response => response.text())
+                .then(data => {
+                    alert(data);
+                });
+        }
+    </script>
+</head>
+<body>
+    <h1>Welcome to the Flask Landing Page!</h1>
+    <p>This page is instrumented with Prometheus metrics.</p>
+    <button onclick="sendCTA()">Click Me!</button>
+    <h2>Prometheus Metrics (for testing)</h2>
+    <ul>
+      <li>Total Visits: {{ visits }}</li>
+      <li>CTA Button Clicks: {{ clicks }}</li>
+      <li>Active Users (simulated): {{ active_users }}</li>
+      <li>Last Page Load Latency: {{ latency | round(4) }} seconds</li>
+    </ul>
+</body>
+</html>
